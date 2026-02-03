@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .photo-box {
+      border: 2px dashed #ff9fc4;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 16px;
+      display: none;
+      margin-top: 8px;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    label.upload {
+      display: inline-block;
+      background: #ff9fc4;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button {
+      border: none;
+      padding: 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+    .no {
+      background: #ffd6e8;
+      color: #ff4d88;
+    }
+    .result {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #ff4d88;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💌 Will you be my Valentine? 💌</h1>
+    <p>I have something very important to ask you…</p>
+
+    <div class="photo-box">
+      <label class="upload" for="photoInput">📸 Add our cute photo</label>
+      <input type="file" id="photoInput" accept="image/*" />
+      <img id="preview" />
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="answerYes()">Yes, of course 💖</button>
+      <button class="no" onclick="answerNo()">No (are you sure? 🥺)</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById('photoInput');
+    const preview = document.getElementById('preview');
+    const result = document.getElementById('result');
+
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      }
+    });
+
+    function answerYes() {
+      result.style.display = 'block';
+      result.textContent = 'YAY!!! 💕 Best Valentine ever 💕';
+    }
+
+    function answerNo() {
+      result.style.display = 'block';
+      result.textContent = 'That button is just joking 😘 Try again ❤️';
+    }
+  </script>
+</body>
+</html>
